@@ -14,7 +14,7 @@ A root module for the RedMagic 10S Pro (NX789J) with an interactive WebUI to rev
 ## Features
 
 - Curated package catalog with explanations of what each item does.
-- Presets for different debloating levels.
+- Ready-made templates/presets for different debloating levels.
 - Browsing tools for additional apps, services, and init daemons.
 - WebUI controls for selecting items and applying configuration.
 - Persistent configuration across reboots.
@@ -28,36 +28,41 @@ A root module for the RedMagic 10S Pro (NX789J) with an interactive WebUI to rev
 - An item appearing in the catalog does not mean it is safe to disable on every ROM.
 - This module has not been confirmed safe on every NX789J firmware build. Test changes gradually.
 
-## Installation
+## How to install the module
 
-1. Confirm that your phone is the **RedMagic 10S Pro (NX789J)** and that root is working.
-2. Download the latest installable module ZIP from the repository's **Releases** or the maintainer-provided build.
+1. Confirm that your phone is the **RedMagic 10S Pro (NX789J)** and that root access is working.
+2. Download the **flashable module ZIP** provided by the project maintainer or from the project's Releases page.
 3. Open your KernelSU-compatible root manager.
-4. Go to **Modules** and choose **Install from storage** (wording may vary by manager).
-5. Select the downloaded ZIP and wait for installation to finish.
-6. Reboot the phone if the manager requests it.
-7. Return to the Modules page and open the debloater's **WebUI**.
+4. Open **Modules** and choose **Install from storage** (the wording may differ between manager versions).
+5. Select the flashable debloater ZIP and wait for installation to complete.
+6. Reboot if the manager asks you to.
+7. After reboot, open the installed module's **WebUI** from its module entry in the root manager.
 
-Do not install a source-code ZIP or a GitHub repository archive unless it has been packaged as a flashable module. The correct module ZIP must have `module.prop` and `customize.sh` at its top level.
+**Important:** Do not install GitHub's automatically generated **Source code** ZIP. That archive is not necessarily a flashable module. The correct module ZIP must contain `module.prop` and `customize.sh` at its top level.
 
-## How to use and apply changes
+## How to apply a template after installing
 
-1. Open the module's **WebUI** from your root manager's Modules page.
-2. Review the package/service descriptions before changing anything.
-3. Choose a preset if you want to start from a predefined configuration, or select individual entries manually.
-4. Check the selected items carefully. Disabling an app or stopping a daemon can affect related phone features.
-5. Tap the WebUI's **Apply** / **Apply Changes** control to save and apply the selected configuration.
-6. Follow any reboot instruction shown by the WebUI or root manager.
-7. After reboot, test calls, mobile data, Wi-Fi, Bluetooth, notifications, camera, charging, cooling/fan controls, triggers, Game Space, and your usual apps.
+1. Open the debloater's **WebUI** from the module entry in your root manager.
+2. Find the **Templates** or **Presets** section in the WebUI.
+3. Choose the template/preset you want to use. Read its description so you understand which apps or services it selects.
+4. Load or select that template using the control shown in the WebUI. Review the resulting selections before continuing.
+5. Make any changes you want manually. Do not assume every selected item is safe for every firmware version.
+6. Tap **Apply** / **Apply Changes** in the WebUI to save and apply the selected configuration.
+7. Reboot if the WebUI or root manager asks you to.
+8. After reboot, check that the phone and the features you rely on are working normally.
 
-**Important:** Selecting items in the WebUI is not the same as applying them. Use the WebUI's apply control to commit your choices. If a change causes problems, use the module's restore/uninstall option where available, or restore your backup.
+**Template vs. applying changes:** Choosing a template/preset prepares a selection. Make sure you also use the WebUI's **Apply** / **Apply Changes** action to commit that selection. Simply choosing a template or ticking items may not apply anything.
+
+## After applying a template
+
+Test the functions you use, especially calls, mobile data, Wi-Fi, Bluetooth, notifications, camera, charging, cooling/fan controls, shoulder triggers, Game Space, and your usual apps. If something stops working, reopen the WebUI and restore the affected item if possible. If the phone becomes unstable or cannot boot, use your prepared recovery method or restore your backup.
 
 ## Troubleshooting
 
-- **WebUI does not appear:** Confirm that the installed root manager supports module WebUI and that the module installed successfully. Check the manager's module page after reboot.
-- **Installation is rejected:** Verify the device model and ensure you selected the flashable module ZIP, not the source archive.
-- **A feature stops working:** Reopen the WebUI and restore the affected package/service if possible. Reboot and test again. If the phone cannot boot normally, use your prepared recovery method.
-- **Reporting a problem:** Include your exact device model, ROM/build number, Android version, module version, the changes or preset applied, and relevant module logs. Remove personal information before sharing logs.
+- **WebUI does not appear:** Confirm that your root manager supports module WebUI and that the module installed successfully. Check the module entry after reboot.
+- **Installation is rejected:** Verify the device model and make sure you selected the flashable module ZIP, not the GitHub source archive.
+- **A feature stops working:** Reopen the WebUI and restore the affected package/service if possible, then reboot and test again.
+- **Reporting a problem:** Include your exact device model, ROM/build number, Android version, module version, the template/preset used, the changes applied, and relevant module logs. Remove personal information before sharing logs.
 
 ## Legacy archive warning
 
