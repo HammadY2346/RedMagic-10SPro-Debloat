@@ -13,7 +13,7 @@ A root module for the RedMagic 10S Pro (NX789J) with an interactive WebUI to rev
 
 ## Features
 
-- Curated package catalog with explanations of what each item does.
+- Curated app and system-component catalog with information about what each item does, its purpose, and the potential impact of disabling it.
 - Ready-made templates/presets for different debloating levels.
 - Browsing tools for additional apps, services, and init daemons.
 - WebUI controls for selecting items and applying configuration.
@@ -63,7 +63,3 @@ Test the functions you use, especially calls, mobile data, Wi-Fi, Bluetooth, not
 - **Installation is rejected:** Verify the device model and make sure you selected the flashable module ZIP, not the GitHub source archive.
 - **A feature stops working:** Reopen the WebUI and restore the affected package/service if possible, then reboot and test again.
 - **Reporting a problem:** Include your exact device model, ROM/build number, Android version, module version, the template/preset used, the changes applied, and relevant module logs. Remove personal information before sharing logs.
-
-## Legacy archive warning
-
-`RM10SPro_Debloat_WebUI_v8.2.zip` is an older archive and should not be treated as the current build. Use only a newly packaged and reviewed release for installation.
