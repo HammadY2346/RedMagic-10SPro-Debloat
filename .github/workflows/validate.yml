@@ -70,3 +70,25 @@ jobs:
           }
           console.log('Catalog count and protected defaults validated.');
           NODE
+
+      - name: Build and inspect installable module ZIP
+        run: |
+          rm -rf staging RM10SPro_Debloat_WebUI_v8.2.1.zip
+          mkdir -p staging/webroot
+          cp module.prop customize.sh service.sh uninstall.sh default_config.sh staging/
+          cp webroot/index.html staging/webroot/index.html
+          chmod 0755 staging/customize.sh staging/service.sh staging/uninstall.sh
+          chmod 0644 staging/module.prop staging/default_config.sh staging/webroot/index.html
+          (cd staging && zip -qr ../RM10SPro_Debloat_WebUI_v8.2.1.zip .)
+          unzip -Z1 RM10SPro_Debloat_WebUI_v8.2.1.zip
+          unzip -Z1 RM10SPro_Debloat_WebUI_v8.2.1.zip | grep -Fxq 'module.prop'
+          unzip -Z1 RM10SPro_Debloat_WebUI_v8.2.1.zip | grep -Fxq 'webroot/index.html'
+          unzip -Z1 RM10SPro_Debloat_WebUI_v8.2.1.zip | grep -Fxq 'service.sh'
+
+      - name: Upload installable ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RM10SPro_Debloat_WebUI_v8.2.1
+          path: RM10SPro_Debloat_WebUI_v8.2.1.zip
+          if-no-files-found: error
+          retention-days: 30
