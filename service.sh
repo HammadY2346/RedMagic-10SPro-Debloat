@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# RedMagic 10S Pro (NX789J) - Interactive WebUI Debloater (v8.2.0)
+# RedMagic 10S Pro (NX789J) - Interactive WebUI Debloater (v8.2.1)
 # Reads persistent config from /data/adb/rm10spro_debloat/config.sh (editable live in KernelSU WebUI)
 
 MODDIR=${0%/*}
@@ -29,14 +29,35 @@ ENABLED_COUNT=0
 DISABLED_COUNT=0
 SKIPPED_COUNT=0
 
-# 1. Ensure user-enabled / protected packages remain active
-for pkg in $ENABLED_PACKAGES; do
-  if echo "$INSTALLED_PKGS" | grep -q "^package:$pkg$"; then
-    pm enable "$pkg" >> "$LOGFILE" 2>&1
-    echo "[PKG ENABLED] $pkg" >> "$LOGFILE"
-    ENABLED_COUNT=$((ENABLED_COUNT + 1))
-  fi
-done
+# Capture the pre-module state once, before applying any package or daemon changes.
+# This snapshot is used by uninstall.sh to restore the state seen on first boot.
+STATE_DIR="$CFGDIR/original_state"
+PKG_STATE="$STATE_DIR/packages.txt"
+DAEMON_STATE="$STATE_DIR/daemons.txt"
+mkdir -p "$STATE_DIR"
+
+if [ ! -f "$PKG_STATE" ]; then
+  : > "$PKG_STATE"
+  DISABLED_BEFORE=$(pm list packages -d --user 0 | sed 's/^package://')
+  pm list packages --user 0 | sed 's/^package://' | while IFS= read -r pkg; do
+    [ -n "$pkg" ] || continue
+    if echo "$DISABLED_BEFORE" | grep -Fxq "$pkg"; then
+      echo "D|$pkg"
+    else
+      echo "E|$pkg"
+    fi
+  done > "$PKG_STATE"
+fi
+
+if [ ! -f "$DAEMON_STATE" ]; then
+  : > "$DAEMON_STATE"
+  for svc in $DISABLED_DAEMONS $CUSTOM_DISABLED_DAEMONS; do
+    state=$(getprop "init.svc.$svc")
+    case "$state" in
+      running|stopped) echo "$svc|$state" >> "$DAEMON_STATE" ;;
+    esac
+  done
+fi
 
 # 2. Disable configured curated + custom packages for User 0
 for pkg in $DISABLED_PACKAGES $CUSTOM_DISABLED_PACKAGES; do
@@ -56,6 +77,4 @@ for svc in $DISABLED_DAEMONS $CUSTOM_DISABLED_DAEMONS; do
   echo "[SVC STOPPED] $svc" >> "$LOGFILE"
 done
 
-sync
-echo 1 > /proc/sys/vm/drop_caches 2>/dev/null
 echo "=== Summary: $DISABLED_COUNT disabled | $ENABLED_COUNT enabled/kept | $SKIPPED_COUNT not on ROM ===" >> "$LOGFILE"
