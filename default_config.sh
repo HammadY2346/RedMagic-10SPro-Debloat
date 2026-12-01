@@ -201,7 +201,6 @@ DISABLED_PACKAGES="
   "com.zte.setupwizard.overlay.redmagic"
   "com.google.android.apps.podcasts"
   "com.google.android.apps.subscriptions.red"
-  "com.android.rkpdapp"
   "com.zte.xr.gamelauncher"
 "
 
