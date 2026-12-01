@@ -7,8 +7,18 @@ ui_print "  224 Curated Targets + Why/Why-Not + All Apps & Services    "
 ui_print "*************************************************************"
 
 MODEL=$(getprop ro.product.model)
+DEVICE=$(getprop ro.product.device)
+VENDOR_DEVICE=$(getprop ro.product.vendor.device)
+PRODUCT_NAME=$(getprop ro.product.name)
 SDK=$(getprop ro.build.version.sdk)
-ui_print "- Detected Device: $MODEL (SDK $SDK)"
+ui_print "- Detected Device: $MODEL / $DEVICE (SDK $SDK)"
+
+# Require an explicit NX789J identity match before extracting or changing persistent data.
+if [ "$MODEL" != "NX789J" ] && [ "$DEVICE" != "NX789J" ] && [ "$VENDOR_DEVICE" != "NX789J" ] && [ "$PRODUCT_NAME" != "NX789J" ]; then
+  ui_print "! Unsupported device. This module is intended only for RedMagic 10S Pro (NX789J)."
+  ui_print "! No persistent configuration has been created or changed."
+  abort "! Installation cancelled."
+fi
 ui_print "- Setting up persistent config directory & WebUI..."
 
 mkdir -p /data/adb/rm10spro_debloat
