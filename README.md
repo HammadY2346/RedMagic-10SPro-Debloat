@@ -1,76 +1,64 @@
 # RedMagic 10S Pro (NX789J) Interactive WebUI Debloater
 
-KernelSU module with an interactive WebUI for reviewing and managing curated RedMagic/Android packages, Android services, and native init daemons.
+A root module for the RedMagic 10S Pro (NX789J) with an interactive WebUI to review and manage selected Android packages, system services, and native init daemons.
 
-> **Status: testing / not yet release-ready.** Do not install on a daily-use device until the ZIP layout, shell behavior, package list, and uninstall restoration have been validated on the exact ROM/build.
+> **Status: testing.** This project is intended for the global NX789J firmware. Test carefully and keep a full backup before applying changes.
 
-## Device and compatibility
+## Device compatibility
 
-- Target: RedMagic 10S Pro, global model NX789J.
-- Android/RedMagic OS builds may differ in package names and service availability.
-- Compatibility with NX789S/Chinese firmware or other RedMagic models is not guaranteed.
-- Root access is required (KernelSU-compatible module environment).
+- **Target device:** RedMagic 10S Pro, global model NX789J.
+- Root access through a KernelSU-compatible module manager is required.
+- Package names and services can vary between firmware versions.
+- NX789S/Chinese firmware and other RedMagic models are not confirmed as compatible.
 
 ## Features
 
-- Curated package catalog with explanations for disabling and keeping each item.
-- Built-in presets/templates (Default, Max RAM, Light Safe, Stock All).
-- All Apps & Services browser for additional package/service inspection.
-- Persistent configuration managed through the WebUI.
-- Native init daemon controls.
-
-Templates are presets within one module, not separate module builds. Review the catalog and preset behavior before each release.
+- Curated package catalog with explanations of what each item does.
+- Presets for different debloating levels.
+- Browsing tools for additional apps, services, and init daemons.
+- WebUI controls for selecting items and applying configuration.
+- Persistent configuration across reboots.
 
 ## Important safety notes
 
-- Disabling system packages or stopping init daemons can break device features, cause instability, or prevent normal boot.
-- Keep a working recovery/EDL path and a full backup before testing.
-- Do not disable core Android, telephony, setup, launcher, thermal, charging, fan, Game Space, or input components unless their behavior is understood and tested.
-- Keep Remote Key Provisioning (com.android.rkpdapp) enabled unless a specific ROM-level test proves it is safe to disable. Disabling it may affect key provisioning or attestation-related functionality.
-- Package and daemon names must be verified on the target ROM; catalog presence is not proof of safety.
-- Uninstall behavior and original-state restoration must be tested before public release.
+- Disabling system packages or stopping init daemons can break features, cause instability, or prevent normal boot.
+- Make a full backup and keep a working recovery/EDL restore method before testing.
+- Be especially careful with Android core components, telephony, setup, launcher, thermal, charging, fan, Game Space, and input components.
+- Keep Remote Key Provisioning (`com.android.rkpdapp`) enabled unless you have specifically tested otherwise on your firmware.
+- An item appearing in the catalog does not mean it is safe to disable on every ROM.
+- This module has not been confirmed safe on every NX789J firmware build. Test changes gradually.
 
-## Repository layout
+## Installation
 
-The installable ZIP must contain module files at its root, including:
+1. Confirm that your phone is the **RedMagic 10S Pro (NX789J)** and that root is working.
+2. Download the latest installable module ZIP from the repository's **Releases** or the maintainer-provided build.
+3. Open your KernelSU-compatible root manager.
+4. Go to **Modules** and choose **Install from storage** (wording may vary by manager).
+5. Select the downloaded ZIP and wait for installation to finish.
+6. Reboot the phone if the manager requests it.
+7. Return to the Modules page and open the debloater's **WebUI**.
 
-```text
-module.prop
-customize.sh
-service.sh
-uninstall.sh
-default_config.sh
-webroot/
-  index.html
-```
+Do not install a source-code ZIP or a GitHub repository archive unless it has been packaged as a flashable module. The correct module ZIP must have `module.prop` and `customize.sh` at its top level.
 
-The review copy of index.html may be stored at repository root for convenient editing, but the final module archive must place it at webroot/index.html. Do not ZIP the repository in a way that adds an extra enclosing folder or puts the WebUI in the wrong location.
+## How to use and apply changes
 
-> **Legacy archive warning:** `RM10SPro_Debloat_WebUI_v8.2.zip` is an older archive and does not contain the current v8.2.1 source fixes. Do not install or redistribute it as the current build. Replace it only after the final ZIP has been assembled and inspected.
+1. Open the module's **WebUI** from your root manager's Modules page.
+2. Review the package/service descriptions before changing anything.
+3. Choose a preset if you want to start from a predefined configuration, or select individual entries manually.
+4. Check the selected items carefully. Disabling an app or stopping a daemon can affect related phone features.
+5. Tap the WebUI's **Apply** / **Apply Changes** control to save and apply the selected configuration.
+6. Follow any reboot instruction shown by the WebUI or root manager.
+7. After reboot, test calls, mobile data, Wi-Fi, Bluetooth, notifications, camera, charging, cooling/fan controls, triggers, Game Space, and your usual apps.
 
-## Build / package the ZIP
+**Important:** Selecting items in the WebUI is not the same as applying them. Use the WebUI's apply control to commit your choices. If a change causes problems, use the module's restore/uninstall option where available, or restore your backup.
 
-1. Start from the reviewed module source files.
-2. Create a staging folder with the exact layout shown above.
-3. Put the reviewed WebUI file at webroot/index.html.
-4. Keep executable permissions on customize.sh, service.sh, and uninstall.sh.
-5. ZIP the contents of the staging folder, not the staging folder itself.
-6. Inspect the archive listing and confirm module.prop is at the ZIP root and webroot/index.html exists.
-7. Upload the ZIP as the final release candidate artifact only after the checks below pass.
+## Troubleshooting
 
-## Validation before release
+- **WebUI does not appear:** Confirm that the installed root manager supports module WebUI and that the module installed successfully. Check the manager's module page after reboot.
+- **Installation is rejected:** Verify the device model and ensure you selected the flashable module ZIP, not the source archive.
+- **A feature stops working:** Reopen the WebUI and restore the affected package/service if possible. Reboot and test again. If the phone cannot boot normally, use your prepared recovery method.
+- **Reporting a problem:** Include your exact device model, ROM/build number, Android version, module version, the changes or preset applied, and relevant module logs. Remove personal information before sharing logs.
 
-- [ ] JavaScript parses without syntax errors.
-- [ ] Shell scripts pass sh -n on a compatible shell.
-- [ ] ZIP has the correct root layout and executable script permissions.
-- [ ] Device guard prevents accidental installation on unsupported models.
-- [ ] Every curated package and daemon is verified against the target firmware.
-- [ ] Presets apply the intended package/daemon states.
-- [ ] Reboot persistence is verified.
-- [ ] Uninstall restores pre-install package and daemon states rather than blindly enabling everything.
-- [ ] Tested on a spare/test device and on the exact supported firmware.
-- [ ] Logs are checked after install, preset application, reboot, and uninstall.
+## Legacy archive warning
 
-## Reporting issues
-
-Include the exact device model, ROM/build number, Android version, module version, selected preset, and /data/local/tmp/rm10spro_debloat.log. Remove personal data before sharing logs.
+`RM10SPro_Debloat_WebUI_v8.2.zip` is an older archive and should not be treated as the current build. Use only a newly packaged and reviewed release for installation.
