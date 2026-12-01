@@ -688,7 +688,7 @@ async function applySelectedTemplate() {
 }
 
 async function refreshRam() {
-  const res = await runRoot("awk '/MemAvailable:/ {printf "%.2f GB", $2/1024/1024}' /proc/meminfo");
+  const res = await runRoot('awk \'/MemAvailable:/ {printf "%.2f GB", $2/1024/1024}\' /proc/meminfo');
   if (res.errno === 0 && res.stdout.trim()) {
     document.getElementById("statRam").textContent = res.stdout.trim();
   } else {
@@ -704,11 +704,9 @@ async function syncLiveDeviceState() {
     return;
   }
   const parts = res.stdout.split("---ALL---");
-  const disLines = parts[0].split("
-").map(s => s.replace("package:", "").trim()).filter(Boolean);
+  const disLines = parts[0].split("\n").map(s => s.replace("package:", "").trim()).filter(Boolean);
   const rest = (parts[1] || "").split("---CFG---");
-  const allLines = rest[0].split("
-").map(s => s.replace("package:", "").trim()).filter(Boolean);
+  const allLines = rest[0].split("\n").map(s => s.replace("package:", "").trim()).filter(Boolean);
   const cfgRaw = rest[1] || "";
 
   if (allLines.length > 0) {
@@ -782,8 +780,7 @@ async function refreshAllAppsAndServices(notify = false) {
   const userSet = new Set();
   const disSet = new Set();
 
-  pkgPart.split("
-").forEach(line => {
+  pkgPart.split("\n").forEach(line => {
     const t = line.trim();
     if (t.startsWith("S:")) sysSet.add(t.slice(2));
     else if (t.startsWith("U:")) userSet.add(t.slice(2));
@@ -817,8 +814,7 @@ async function refreshAllAppsAndServices(notify = false) {
     };
   });
 
-  runningAndroidServices = (svcPart || "").split("
-")
+  runningAndroidServices = (svcPart || "").split("\n")
     .map(s => s.trim())
     .filter(s => s.includes("/"))
     .map(comp => {
@@ -826,8 +822,7 @@ async function refreshAllAppsAndServices(notify = false) {
       return { component: comp, pkg, cls: cls || "" };
     });
 
-  nativeInitDaemons = (daemonPart || "").split("
-")
+  nativeInitDaemons = (daemonPart || "").split("\n")
     .map(s => s.trim())
     .filter(s => s.includes("|"))
     .map(line => {
