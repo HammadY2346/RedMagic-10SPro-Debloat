@@ -46,6 +46,8 @@ webroot/
 
 The review copy of index.html may be stored at repository root for convenient editing, but the final module archive must place it at webroot/index.html. Do not ZIP the repository in a way that adds an extra enclosing folder or puts the WebUI in the wrong location.
 
+> **Legacy archive warning:** `RM10SPro_Debloat_WebUI_v8.2.zip` is an older archive and does not contain the current v8.2.1 source fixes. Do not install or redistribute it as the current build. Replace it only after the final ZIP has been assembled and inspected.
+
 ## Build / package the ZIP
 
 1. Start from the reviewed module source files.
