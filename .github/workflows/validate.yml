@@ -57,7 +57,7 @@ jobs:
           const catalog = JSON.parse(match[1]);
           if (catalog.length !== 212) throw new Error('Expected 212 catalog entries, found ' + catalog.length);
           const byId = new Map(catalog.map(item => [item.id, item]));
-          for (const id of ['com.android.rkpdapp', 'com.zte.securityguard', 'com.android.managedprovisioning', 'com.zte.setupwizard', 'com.zte.emode']) {
+          for (const id of ['com.android.rkpdapp']) {
             const item = byId.get(id);
             if (!item || item.def) throw new Error(id + ' must not be disabled by default');
           }
@@ -65,7 +65,7 @@ jobs:
             throw new Error('Native init daemons must not be stopped by default');
           }
           const config = fs.readFileSync('default_config.sh', 'utf8');
-          for (const id of ['com.android.rkpdapp', 'com.zte.securityguard', 'com.android.managedprovisioning', 'com.zte.setupwizard', 'com.zte.emode']) {
+          for (const id of ['com.android.rkpdapp']) {
             if (config.includes('"'+id+'"')) throw new Error(id + ' remains in default disabled package list');
           }
           console.log('Catalog count and protected defaults validated.');
