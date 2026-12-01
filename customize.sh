@@ -2,7 +2,7 @@
 SKIPUNZIP=0
 
 ui_print "*************************************************************"
-ui_print "  RedMagic 10S Pro (NX789J) WebUI Debloater v8.2.0           "
+ui_print "  RedMagic 10S Pro (NX789J) WebUI Debloater v8.2.1           "
 ui_print "  224 Curated Targets + Why/Why-Not + All Apps & Services    "
 ui_print "*************************************************************"
 
