@@ -52,7 +52,7 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('webroot/index.html', 'utf8');
-          const match = html.match(/const CATALOG = (\\[.*?\\]);\\s*\\nconst CATALOG_MAP/s);
+          const match = html.match(/const CATALOG = (\[.*?\]);\s*\nconst CATALOG_MAP/s);
           if (!match) throw new Error('Could not parse CATALOG');
           const catalog = JSON.parse(match[1]);
           if (catalog.length !== 212) throw new Error('Expected 212 catalog entries, found ' + catalog.length);
