@@ -1,0 +1,48 @@
+name: Source validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate module layout
+        run: |
+          test -f module.prop
+          test -f customize.sh
+          test -f service.sh
+          test -f uninstall.sh
+          test -f default_config.sh
+          test -f webroot/index.html
+          cmp -s index.html webroot/index.html
+
+      - name: Check shell syntax
+        run: |
+          for file in customize.sh service.sh uninstall.sh default_config.sh; do
+            echo "Checking $file"
+            sh -n "$file"
+          done
+
+      - name: Check WebUI JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('webroot/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1]).filter(script => script.trim());
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          scripts.forEach((script, index) => {
+            try {
+              new Function(script);
+            } catch (error) {
+              throw new Error('JavaScript block ' + (index + 1) + ': ' + error.message);
+            }
+          });
+          console.log('Validated ' + scripts.length + ' JavaScript block(s).');
+          NODE
