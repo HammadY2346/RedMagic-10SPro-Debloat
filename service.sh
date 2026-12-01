@@ -22,7 +22,7 @@ CUSTOM_DISABLED_PACKAGES=""
 CUSTOM_DISABLED_DAEMONS=""
 . "$CFGFILE"
 
-echo "=== RM10SPro WebUI Debloat v8.2.0 [$ACTIVE_TEMPLATE] Run: $(date) ===" > "$LOGFILE"
+echo "=== RM10SPro WebUI Debloat v8.2.1 [$ACTIVE_TEMPLATE] Run: $(date) ===" > "$LOGFILE"
 
 INSTALLED_PKGS=$(pm list packages)
 ENABLED_COUNT=0
@@ -51,12 +51,8 @@ fi
 
 if [ ! -f "$DAEMON_STATE" ]; then
   : > "$DAEMON_STATE"
-  for svc in $DISABLED_DAEMONS $CUSTOM_DISABLED_DAEMONS; do
-    state=$(getprop "init.svc.$svc")
-    case "$state" in
-      running|stopped) echo "$svc|$state" >> "$DAEMON_STATE" ;;
-    esac
-  done
+  # Snapshot every init service so later WebUI toggles can also be restored on uninstall.
+  getprop | sed -n 's/^\[init\.svc\.\([^]]*\)\]: \[\([^]]*\)\]$/\1|\2/p' > "$DAEMON_STATE"
 fi
 
 # 2. Disable configured curated + custom packages for User 0
